@@ -61,7 +61,7 @@ export default function ActiveLoans() {
         <Text variant="caption">No hay préstamos pendientes</Text>
       ) : (
         <ScrollView
-          className="min-h-[180] max-h-[360]"
+          className="min-h-[180] max-h-[320]"
           contentContainerClassName="gap-2.5"
           nestedScrollEnabled
           showsVerticalScrollIndicator={false}

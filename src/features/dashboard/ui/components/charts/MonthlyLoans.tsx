@@ -13,7 +13,7 @@ export default function MonthlyLoans({ months }: { months: MonthCount[] }) {
 
   return (
     <Panel
-      tone="dark"
+      tone="light"
       title="Préstamos por mes"
       className="py-3 pb-4"
       lead={<Text variant="caption">{total} ejemplares</Text>}

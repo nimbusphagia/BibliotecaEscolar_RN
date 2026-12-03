@@ -19,15 +19,15 @@ export default function DashboardMain() {
   return isExpanded ? (
     <View className="flex-row items-start gap-6 pt-2">
       <View className="flex-1 gap-6">
-        <MonthlyLoans months={stats.monthlyLoans} />
         <ActiveLoans />
+        <MonthlyLoans months={stats.monthlyLoans} />
       </View>
       <View className="w-[300px] gap-3">
-        <CollectionStatus copies={stats.copies} />
         <View className="gap-4">
+          <CollectionStatus copies={stats.copies} className="flex-1" />
           <OverdueMetrics summary={stats} />
-          <LabelMetrics summary={stats} />
           <DueSoonMetrics summary={stats} />
+          <LabelMetrics summary={stats} className="flex-1" />
         </View>
       </View>
     </View>
