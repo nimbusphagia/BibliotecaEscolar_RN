@@ -16,21 +16,21 @@ type Item = Parameters<typeof returnCopies>[1]["items"][number];
 type Choice = { key: string; label: string; item: Omit<Item, "copyId"> };
 
 const CHOICES: Choice[] = [
-  { key: "ok", label: "Bien", item: { outcome: "returned" } },
+  { key: "ok", label: "En buen estado", item: { outcome: "returned" } },
   {
     key: "damaged",
-    label: "Medio",
+    label: "Con daños",
     item: { outcome: "returned_damaged" },
   },
   {
-    key: "irreparable",
-    label: "Mal",
-    item: { outcome: "discarded" },
+    key: "lost",
+    label: "Se perdió",
+    item: { outcome: "lost" },
   },
   {
-    key: "lost",
-    label: "Perdido",
-    item: { outcome: "lost" },
+    key: "irreparable",
+    label: "Para descartar",
+    item: { outcome: "discarded" },
   },
 ];
 
@@ -54,7 +54,7 @@ export default function ReturnLineDialog({
 }: Props) {
   const choices = reportOnly
     ? REPORT_KEYS.map((k) => CHOICES.find((c) => c.key === k)!)
-    : CHOICES;
+    : CHOICES.filter((c) => !REPORT_KEYS.includes(c.key));
   const [selected, setSelected] = useState(choices[0].key);
   const { errors, submitting, run } = useFormSubmit();
 
