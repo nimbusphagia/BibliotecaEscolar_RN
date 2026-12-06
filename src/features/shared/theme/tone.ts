@@ -191,12 +191,12 @@ export const navActive: Box = {
   icon: "dark1",
 };
 
-export type AccentLevel = "sm" | "md" | "lg" | "neg" | "dark";
+export type AccentLevel = "sm" | "md" | "lg" | "neg" | "dark" | "light";
 
 /**
  * Acentos para chips de valor (serie, reputación...), de menor a mayor
  * intensidad; `neg` es el resaltado negativo urgente y `dark` el chip oscuro
- * neutro. No dependen del tono.
+ * neutro (`light`, el claro). No dependen del tono.
  */
 export const accents: Record<AccentLevel, ChipStyle> = {
   sm: { box: "bg-accentSm", label: "text-dark1", icon: "dark1", dot: "dark1" },
@@ -214,6 +214,7 @@ export const accents: Record<AccentLevel, ChipStyle> = {
     dot: "light1",
   },
   dark: chipDark.idle,
+  light: { box: "bg-light1", label: "text-dark1", icon: "dark1", dot: "dark2" },
 };
 
 // Sin Surface arriba, lo que se dibuja está sobre el lienzo de la página.

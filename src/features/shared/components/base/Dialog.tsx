@@ -148,6 +148,7 @@ type ActionsProps = {
   onCancel?: () => void;
   cancelTitle?: string;
   cancelVariant?: "soft" | "ghost";
+  confirmVariant?: "soft" | "solid";
   loading?: boolean;
   disabled?: boolean;
   className?: string;
@@ -159,6 +160,7 @@ export function DialogActions({
   onCancel,
   cancelTitle = "Cancelar",
   cancelVariant = "soft",
+  confirmVariant = "soft",
   loading,
   disabled,
   className,
@@ -173,7 +175,7 @@ export function DialogActions({
         />
       )}
       <Button
-        variant="soft"
+        variant={confirmVariant}
         weight="md"
         title={confirmTitle}
         loading={loading}

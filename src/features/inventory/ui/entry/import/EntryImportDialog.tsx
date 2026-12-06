@@ -206,6 +206,7 @@ export default function EntryImportDialog({ room, onLoad, onClose }: Props) {
           className="justify-between"
           cancelVariant="ghost"
           confirmTitle="Elegir archivo"
+          confirmVariant="solid"
           loading={busy}
           onConfirm={choose}
           onCancel={onClose}

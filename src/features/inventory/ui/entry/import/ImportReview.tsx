@@ -80,7 +80,7 @@ function Group({
   children,
 }: PropsWithChildren<{ title: string; count: number }>) {
   return (
-    <Surface tone="light" className="gap-3 rounded-lg p-3">
+    <Surface tone="light" className="gap-3 rounded-lg bg-lightDeep p-3">
       <View className="flex-row items-baseline gap-2">
         <Text variant="item">{title}</Text>
         <Text variant="caption">{count}</Text>
@@ -115,7 +115,12 @@ export default function ImportReview({ plan }: { plan: ImportPlan }) {
         >
           <Group title="Libros" count={ready.length}>
             {ready.map((r) => (
-              <Chip key={r.row} label={r.title} detail={String(r.quantity)} />
+              <Chip
+                accent="light"
+                key={r.row}
+                label={r.title}
+                detail={String(r.quantity)}
+              />
             ))}
           </Group>
         </Section>
@@ -131,7 +136,7 @@ export default function ImportReview({ plan }: { plan: ImportPlan }) {
           {toCreate.map(({ key, title, list }) => (
             <Group key={key} title={title} count={list.length}>
               {list.map((i) => (
-                <Chip key={i.key} label={i.name} />
+                <Chip accent="light" key={i.key} label={i.name} />
               ))}
             </Group>
           ))}
@@ -147,6 +152,7 @@ export default function ImportReview({ plan }: { plan: ImportPlan }) {
           <Group title="Libros" count={failed.length}>
             {failed.map((r) => (
               <Chip
+                accent="light"
                 key={r.row}
                 label={`#${r.row}`}
                 detail={[...new Set(r.problems.map(importProblemLabel))].join(

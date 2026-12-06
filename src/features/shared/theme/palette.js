@@ -19,6 +19,7 @@ module.exports = {
     light1: "#FAFAFA", // superficie / texto sobre dark
     lightCard: "#F1F0F8", // ItemCard y filas dentro de un contenedor light
     lightSolid: "#E1E1EF",
+    lightDeep: "#DBDBEC", // fondo de grupos dentro de un inset
     lightAccent: "#AACCF7", // = accentMd
     // TEXT sobre light: dark1 > darkSolid
 
