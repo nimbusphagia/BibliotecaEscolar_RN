@@ -11,7 +11,7 @@ import {
 } from "@/db/helpers";
 import { book, collection, publisher } from "@/db/schema";
 import { Page } from "@/features/shared/types/types";
-import { and, asc, count, eq, getTableColumns } from "drizzle-orm";
+import { and, asc, eq, getTableColumns } from "drizzle-orm";
 import type { ReferenceUsage } from "../_shared/reference";
 import type {
   Collection,
@@ -61,26 +61,23 @@ export async function listCollections(
     bookCount,
   }[sortBy];
 
-  const [items, [{ n }]] = await Promise.all([
-    db
-      .select({
-        ...getTableColumns(collection),
-        publisherName: publisher.name,
-        bookCount,
-      })
-      .from(collection)
-      .innerJoin(publisher, eq(collection.publisherId, publisher.id))
-      .where(where)
-      .orderBy(
-        direction(sortDir)(sortKey),
-        asc(collection.nameKey),
-        asc(collection.id),
-      )
-      .limit(limit)
-      .offset(offset),
-    db.select({ n: count() }).from(collection).where(where),
-  ]);
-  return toPage(items, n, filters);
+  const items = await db
+    .select({
+      ...getTableColumns(collection),
+      publisherName: publisher.name,
+      bookCount,
+    })
+    .from(collection)
+    .innerJoin(publisher, eq(collection.publisherId, publisher.id))
+    .where(where)
+    .orderBy(
+      direction(sortDir)(sortKey),
+      asc(collection.nameKey),
+      asc(collection.id),
+    )
+    .limit(limit)
+    .offset(offset);
+  return toPage(items, filters);
 }
 
 export async function countCollectionUsage(

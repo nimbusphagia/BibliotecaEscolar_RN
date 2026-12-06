@@ -12,7 +12,7 @@ import {
 import { author, bookCollaborator, series } from "@/db/schema";
 import type { Executor } from "@/db/transaction";
 import { Page } from "@/features/shared/types/types";
-import { and, asc, count, eq, getTableColumns } from "drizzle-orm";
+import { and, asc, eq, getTableColumns } from "drizzle-orm";
 import type {
   Author,
   AuthorListFilters,
@@ -66,17 +66,14 @@ export async function listAuthors(
     bookCount,
   }[sortBy];
 
-  const [items, [{ n }]] = await Promise.all([
-    db
-      .select({ ...getTableColumns(author), bookCount })
-      .from(author)
-      .where(where)
-      .orderBy(direction(sortDir)(sortKey), asc(author.nameKey), asc(author.id))
-      .limit(limit)
-      .offset(offset),
-    db.select({ n: count() }).from(author).where(where),
-  ]);
-  return toPage(items, n, filters);
+  const items = await db
+    .select({ ...getTableColumns(author), bookCount })
+    .from(author)
+    .where(where)
+    .orderBy(direction(sortDir)(sortKey), asc(author.nameKey), asc(author.id))
+    .limit(limit)
+    .offset(offset);
+  return toPage(items, filters);
 }
 
 export async function countAuthorUsage(

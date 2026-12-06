@@ -19,8 +19,10 @@ export function useFocusData<T>(fetch: () => Promise<T>) {
 
   useFocusEffect(
     useCallback(() => {
-      void reload();
+      // Un cuadro después, para que la pantalla se dibuje antes de consultar.
+      const frame = requestAnimationFrame(() => void reload());
       return () => {
+        cancelAnimationFrame(frame);
         generation.current++;
       };
     }, [reload]),

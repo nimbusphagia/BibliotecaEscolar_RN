@@ -760,7 +760,7 @@ const idsByName = (rows: { id: number; name: string }[]) =>
   new Map(rows.map((r) => [r.name, r.id]));
 
 export async function seedDev(): Promise<string> {
-  if ((await listBooks({ limit: 1 })).total > 0) {
+  if ((await listBooks({ limit: 1 })).items.length > 0) {
     return "Ya hay libros: no se hizo nada";
   }
 

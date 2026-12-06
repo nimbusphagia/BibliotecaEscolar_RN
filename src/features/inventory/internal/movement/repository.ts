@@ -16,7 +16,6 @@ import { labelTextSql, writersSql } from "../copy/sql";
 import {
   and,
   asc,
-  count,
   desc,
   eq,
   getTableColumns,
@@ -133,18 +132,15 @@ export async function listMovements(
   const { sortDir } = filters;
   const where = movementWhere(filters);
 
-  const [items, [{ n }]] = await Promise.all([
-    selectMovements()
-      .where(where)
-      .orderBy(
-        direction(sortDir)(stockMovement.createdAt),
-        direction(sortDir)(stockMovement.id),
-      )
-      .limit(filters.limit)
-      .offset(filters.offset),
-    db.select({ n: count() }).from(stockMovement).where(where),
-  ]);
-  return toPage(items, n, filters);
+  const items = await selectMovements()
+    .where(where)
+    .orderBy(
+      direction(sortDir)(stockMovement.createdAt),
+      direction(sortDir)(stockMovement.id),
+    )
+    .limit(filters.limit)
+    .offset(filters.offset);
+  return toPage(items, filters);
 }
 
 export async function listMovementLines(
@@ -153,46 +149,43 @@ export async function listMovementLines(
 ): Promise<Page<MovementLine>> {
   const where = eq(stockMovementLine.movementId, movementId);
 
-  const [items, [{ n }]] = await Promise.all([
-    db
-      .select({
-        id: stockMovementLine.id,
-        copyId: copy.id,
-        bookId: copy.bookId,
-        bookTitle: book.title,
-        authors: writersSql,
-        copyNumber: copy.copyNumber,
-        status: copy.status,
-        shelfId: copy.shelfId,
-        shelfName: shelf.name,
-        labelText: labelTextSql,
-        loanId: loanMovementLine.movementId,
-        recoveryId: recoveryLine.movementId,
-        recoveredExitId: recoveredLine.movementId,
-      })
-      .from(stockMovementLine)
-      .innerJoin(copy, eq(copy.id, stockMovementLine.copyId))
-      .innerJoin(book, eq(book.id, copy.bookId))
-      .innerJoin(shelf, eq(shelf.id, copy.shelfId))
-      .leftJoin(
-        loanMovementLine,
-        eq(loanMovementLine.id, stockMovementLine.loanLineId),
-      )
-      .leftJoin(
-        recoveryLine,
-        eq(recoveryLine.recoveredLineId, stockMovementLine.id),
-      )
-      .leftJoin(
-        recoveredLine,
-        eq(recoveredLine.id, stockMovementLine.recoveredLineId),
-      )
-      .where(where)
-      .orderBy(asc(book.titleKey), asc(copy.copyNumber), asc(copy.id))
-      .limit(page.limit)
-      .offset(page.offset),
-    db.select({ n: count() }).from(stockMovementLine).where(where),
-  ]);
-  return toPage(items, n, page);
+  const items = await db
+    .select({
+      id: stockMovementLine.id,
+      copyId: copy.id,
+      bookId: copy.bookId,
+      bookTitle: book.title,
+      authors: writersSql,
+      copyNumber: copy.copyNumber,
+      status: copy.status,
+      shelfId: copy.shelfId,
+      shelfName: shelf.name,
+      labelText: labelTextSql,
+      loanId: loanMovementLine.movementId,
+      recoveryId: recoveryLine.movementId,
+      recoveredExitId: recoveredLine.movementId,
+    })
+    .from(stockMovementLine)
+    .innerJoin(copy, eq(copy.id, stockMovementLine.copyId))
+    .innerJoin(book, eq(book.id, copy.bookId))
+    .innerJoin(shelf, eq(shelf.id, copy.shelfId))
+    .leftJoin(
+      loanMovementLine,
+      eq(loanMovementLine.id, stockMovementLine.loanLineId),
+    )
+    .leftJoin(
+      recoveryLine,
+      eq(recoveryLine.recoveredLineId, stockMovementLine.id),
+    )
+    .leftJoin(
+      recoveredLine,
+      eq(recoveredLine.id, stockMovementLine.recoveredLineId),
+    )
+    .where(where)
+    .orderBy(asc(book.titleKey), asc(copy.copyNumber), asc(copy.id))
+    .limit(page.limit)
+    .offset(page.offset);
+  return toPage(items, page);
 }
 
 const monthOf = sql<string>`strftime('%Y-%m', ${stockMovement.createdAt}, 'unixepoch', 'localtime')`;

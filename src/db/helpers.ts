@@ -51,6 +51,5 @@ export const hasNoReferences = (owner: AnyColumn, ...refs: Reference[]) =>
 
 export const toPage = <T>(
   items: T[],
-  total: number,
   { limit, offset }: { limit: number; offset: number },
-): Page<T> => ({ items, total, limit, offset });
+): Page<T> => ({ items, limit, offset });

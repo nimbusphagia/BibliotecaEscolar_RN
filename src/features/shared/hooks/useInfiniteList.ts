@@ -6,26 +6,31 @@ export function useInfiniteList<T>(
   fetchPage: (offset: number) => Promise<Page<T>>,
 ) {
   const [items, setItems] = useState<T[]>([]);
-  const [total, setTotal] = useState(0);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<unknown>(null);
   const generation = useRef(0);
   const busy = useRef(false);
   const loaded = useRef(0);
+  const done = useRef(false);
 
+  // Trae páginas desde `offset` hasta cubrir `upTo` elementos (mínimo una).
   const load = useCallback(
-    async (offset: number) => {
+    async (offset: number, upTo = 0) => {
       const mine = generation.current;
       busy.current = true;
       setLoading(true);
       try {
-        const page = await fetchPage(offset);
+        const fresh: T[] = [];
+        let last = false;
+        do {
+          const page = await fetchPage(offset + fresh.length);
+          fresh.push(...page.items);
+          last = page.items.length < page.limit;
+        } while (!last && offset + fresh.length < upTo);
         if (mine !== generation.current) return;
-        loaded.current = offset + page.items.length;
-        setItems((prev) =>
-          offset === 0 ? page.items : [...prev, ...page.items],
-        );
-        setTotal(page.total);
+        loaded.current = offset + fresh.length;
+        done.current = last;
+        setItems((prev) => (offset === 0 ? fresh : [...prev, ...fresh]));
         setError(null);
       } catch (e) {
         if (mine === generation.current) setError(e);
@@ -40,20 +45,26 @@ export function useInfiniteList<T>(
   );
 
   useEffect(() => {
-    generation.current++;
+    const mine = ++generation.current;
     setItems([]);
-    setTotal(0);
     setError(null);
-    void load(0);
+    setLoading(true);
+    busy.current = true;
+    // Un cuadro después, para que la pantalla se dibuje antes de consultar.
+    const frame = requestAnimationFrame(() => {
+      if (mine === generation.current) void load(0);
+    });
+    return () => cancelAnimationFrame(frame);
   }, [load]);
   const loadRef = useRef(load);
   useEffect(() => {
     loadRef.current = load;
   }, [load]);
 
+  // Recarga lo que ya estaba cargado, para no perder la posición del scroll.
   const reload = useCallback(() => {
     generation.current++;
-    void loadRef.current(0);
+    void loadRef.current(0, loaded.current);
   }, []);
 
   const firstFocus = useRef(true);
@@ -63,16 +74,17 @@ export function useInfiniteList<T>(
         firstFocus.current = false;
         return;
       }
-      reload();
+      const frame = requestAnimationFrame(reload);
+      return () => cancelAnimationFrame(frame);
     }, [reload]),
   );
 
   const loadMore = useCallback(() => {
-    if (busy.current || error || loaded.current >= total) return;
+    if (busy.current || error || done.current) return;
     void load(loaded.current);
-  }, [load, error, total]);
+  }, [load, error]);
 
-  return { items, total, loading, error, loadMore, reload };
+  return { items, loading, error, loadMore, reload };
 }
 
 const ALL_PAGES_SIZE = 100;
@@ -85,6 +97,6 @@ export async function loadAllPages<T>(
   for (;;) {
     const page = await fetchPage(items.length, ALL_PAGES_SIZE);
     items.push(...page.items);
-    if (!page.items.length || items.length >= page.total) return items;
+    if (page.items.length < ALL_PAGES_SIZE) return items;
   }
 }

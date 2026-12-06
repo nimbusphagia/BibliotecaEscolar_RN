@@ -161,19 +161,12 @@ export async function listVisitors(
     sortBy
   ];
 
-  const [items, [{ n }]] = await Promise.all([
-    selectVisitors()
-      .where(where)
-      .orderBy(
-        direction(sortDir)(sortKey),
-        asc(visitor.nameKey),
-        asc(visitor.id),
-      )
-      .limit(limit)
-      .offset(offset),
-    db.select({ n: count() }).from(visitor).where(where),
-  ]);
-  return toPage(items, n, filters);
+  const items = await selectVisitors()
+    .where(where)
+    .orderBy(direction(sortDir)(sortKey), asc(visitor.nameKey), asc(visitor.id))
+    .limit(limit)
+    .offset(offset);
+  return toPage(items, filters);
 }
 
 export async function countVisitorUsage(

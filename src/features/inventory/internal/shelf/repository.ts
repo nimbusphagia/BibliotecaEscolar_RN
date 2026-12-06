@@ -10,7 +10,7 @@ import {
 import { copy, shelf } from "@/db/schema";
 import type { Executor } from "@/db/transaction";
 import type { Page } from "@/features/shared/types/types";
-import { and, asc, count, eq, getTableColumns, notInArray } from "drizzle-orm";
+import { and, asc, eq, getTableColumns, notInArray } from "drizzle-orm";
 import { RELEASED_STATUSES } from "../copy/types";
 import type {
   NewShelf,
@@ -54,17 +54,14 @@ export async function listShelves(
     createdAt: shelf.createdAt,
   }[sortBy];
 
-  const [items, [{ n }]] = await Promise.all([
-    db
-      .select({ ...getTableColumns(shelf), copyCount: activeCopyCount })
-      .from(shelf)
-      .where(where)
-      .orderBy(direction(sortDir)(sortKey), asc(shelf.nameKey), asc(shelf.id))
-      .limit(limit)
-      .offset(offset),
-    db.select({ n: count() }).from(shelf).where(where),
-  ]);
-  return toPage(items, n, filters);
+  const items = await db
+    .select({ ...getTableColumns(shelf), copyCount: activeCopyCount })
+    .from(shelf)
+    .where(where)
+    .orderBy(direction(sortDir)(sortKey), asc(shelf.nameKey), asc(shelf.id))
+    .limit(limit)
+    .offset(offset);
+  return toPage(items, filters);
 }
 
 export async function countShelfUsage(id: number): Promise<ShelfUsage | null> {

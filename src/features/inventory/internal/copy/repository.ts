@@ -251,24 +251,17 @@ export async function listCopies(
     title: book.titleKey,
   }[sortBy];
 
-  const [items, [{ n }]] = await Promise.all([
-    selectItems()
-      .where(where)
-      .orderBy(
-        sql`${sortKey} is null`,
-        direction(sortDir)(sortKey),
-        copy.copyNumber,
-        copy.id,
-      )
-      .limit(limit)
-      .offset(offset),
-    db
-      .select({ n: count() })
-      .from(copy)
-      .innerJoin(book, eq(book.id, copy.bookId))
-      .where(where),
-  ]);
-  return toPage(items.map(toItem), n, filters);
+  const items = await selectItems()
+    .where(where)
+    .orderBy(
+      sql`${sortKey} is null`,
+      direction(sortDir)(sortKey),
+      copy.copyNumber,
+      copy.id,
+    )
+    .limit(limit)
+    .offset(offset);
+  return toPage(items.map(toItem), filters);
 }
 
 const tally = (cond: SQL | undefined) =>
@@ -338,30 +331,18 @@ export async function listCopyBooks(
     notInArray(copy.status, [...RELEASED_STATUSES]),
   );
 
-  const matching = db
-    .select({ id: book.id })
+  const items = await db
+    .select(copyBookFields)
     .from(book)
     .leftJoin(copy, copies)
+    .leftJoin(publisher, eq(publisher.id, book.publisherId))
     .where(eq(book.active, true))
     .groupBy(book.id)
     .having(having)
-    .as("matching");
-
-  const [items, [{ n }]] = await Promise.all([
-    db
-      .select(copyBookFields)
-      .from(book)
-      .leftJoin(copy, copies)
-      .leftJoin(publisher, eq(publisher.id, book.publisherId))
-      .where(eq(book.active, true))
-      .groupBy(book.id)
-      .having(having)
-      .orderBy(...order, book.id)
-      .limit(limit)
-      .offset(offset),
-    db.select({ n: count() }).from(matching),
-  ]);
-  return toPage(items, n, filters);
+    .orderBy(...order, book.id)
+    .limit(limit)
+    .offset(offset);
+  return toPage(items, filters);
 }
 
 export function setCopiesShelfSync(

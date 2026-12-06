@@ -11,7 +11,7 @@ import {
 } from "@/db/helpers";
 import { book, collection, publisher } from "@/db/schema";
 import { Page } from "@/features/shared/types/types";
-import { and, asc, count, eq, getTableColumns } from "drizzle-orm";
+import { and, asc, eq, getTableColumns } from "drizzle-orm";
 import type {
   NewPublisher,
   Publisher,
@@ -54,21 +54,18 @@ export async function listPublishers(
     bookCount,
   }[sortBy];
 
-  const [items, [{ n }]] = await Promise.all([
-    db
-      .select({ ...getTableColumns(publisher), bookCount })
-      .from(publisher)
-      .where(where)
-      .orderBy(
-        direction(sortDir)(sortKey),
-        asc(publisher.nameKey),
-        asc(publisher.id),
-      )
-      .limit(limit)
-      .offset(offset),
-    db.select({ n: count() }).from(publisher).where(where),
-  ]);
-  return toPage(items, n, filters);
+  const items = await db
+    .select({ ...getTableColumns(publisher), bookCount })
+    .from(publisher)
+    .where(where)
+    .orderBy(
+      direction(sortDir)(sortKey),
+      asc(publisher.nameKey),
+      asc(publisher.id),
+    )
+    .limit(limit)
+    .offset(offset);
+  return toPage(items, filters);
 }
 
 export async function countPublisherUsage(

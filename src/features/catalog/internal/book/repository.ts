@@ -24,7 +24,6 @@ import type { Page } from "@/features/shared/types/types";
 import {
   and,
   asc,
-  count,
   eq,
   ne,
   exists,
@@ -276,26 +275,17 @@ export async function listBooks(
     publisher: publisher.nameKey,
   }[sortBy];
 
-  const [rows, [{ n }]] = await Promise.all([
-    selectItems()
-      .where(where)
-      .orderBy(direction(sortDir)(sortKey), asc(book.titleKey), asc(book.id))
-      .limit(limit)
-      .offset(offset),
-    db
-      .select({ n: count() })
-      .from(book)
-      .leftJoin(publisher, eq(book.publisherId, publisher.id))
-      .leftJoin(collection, eq(book.collectionId, collection.id))
-      .leftJoin(series, eq(book.seriesId, series.id))
-      .where(where),
-  ]);
+  const rows = await selectItems()
+    .where(where)
+    .orderBy(direction(sortDir)(sortKey), asc(book.titleKey), asc(book.id))
+    .limit(limit)
+    .offset(offset);
   const byBook = await collaboratorsOf(rows.map((r) => r.id));
   const items = rows.map((r) => ({
     ...r,
     collaborators: byBook.get(r.id) ?? [],
   }));
-  return toPage(items, n, filters);
+  return toPage(items, filters);
 }
 
 export async function findBookItemById(

@@ -11,7 +11,7 @@ import {
 } from "@/db/helpers";
 import { author, book, series } from "@/db/schema";
 import { Page } from "@/features/shared/types/types";
-import { and, asc, count, eq, getTableColumns } from "drizzle-orm";
+import { and, asc, eq, getTableColumns } from "drizzle-orm";
 import type { ReferenceUsage } from "../_shared/reference";
 import type {
   NewSeries,
@@ -57,23 +57,20 @@ export async function listSeries(
     bookCount,
   }[sortBy];
 
-  const [items, [{ n }]] = await Promise.all([
-    db
-      .select({
-        ...getTableColumns(series),
-        authorFirstName: author.firstName,
-        authorLastName: author.lastName,
-        bookCount,
-      })
-      .from(series)
-      .innerJoin(author, eq(series.authorId, author.id))
-      .where(where)
-      .orderBy(direction(sortDir)(sortKey), asc(series.nameKey), asc(series.id))
-      .limit(limit)
-      .offset(offset),
-    db.select({ n: count() }).from(series).where(where),
-  ]);
-  return toPage(items, n, filters);
+  const items = await db
+    .select({
+      ...getTableColumns(series),
+      authorFirstName: author.firstName,
+      authorLastName: author.lastName,
+      bookCount,
+    })
+    .from(series)
+    .innerJoin(author, eq(series.authorId, author.id))
+    .where(where)
+    .orderBy(direction(sortDir)(sortKey), asc(series.nameKey), asc(series.id))
+    .limit(limit)
+    .offset(offset);
+  return toPage(items, filters);
 }
 
 export async function countSeriesUsage(

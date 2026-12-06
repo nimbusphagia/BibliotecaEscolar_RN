@@ -218,21 +218,13 @@ export async function listLoans(
     visitor: visitor.nameKey,
   }[sortBy];
 
-  const [rows, [{ n }]] = await Promise.all([
-    selectLoans()
-      .where(where)
-      .orderBy(direction(sortDir)(sortKey), direction(sortDir)(loanMovement.id))
-      .limit(filters.limit)
-      .offset(filters.offset),
-    db
-      .select({ n: count() })
-      .from(loanMovement)
-      .innerJoin(visitor, eq(visitor.id, loanMovement.loanedToId))
-      .where(where),
-  ]);
+  const rows = await selectLoans()
+    .where(where)
+    .orderBy(direction(sortDir)(sortKey), direction(sortDir)(loanMovement.id))
+    .limit(filters.limit)
+    .offset(filters.offset);
   return toPage(
     rows.map((r) => withOverdue(r, today)),
-    n,
     filters,
   );
 }
@@ -243,26 +235,19 @@ export async function listLoanLines(
 ): Promise<Page<LoanLine>> {
   const where = eq(loanMovementLine.movementId, loanId);
 
-  const [items, [{ n }]] = await Promise.all([
-    db
-      .select(lineColumns)
-      .from(loanMovementLine)
-      .innerJoin(copy, eq(copy.id, loanMovementLine.copyId))
-      .innerJoin(book, eq(book.id, copy.bookId))
-      .leftJoin(resolver, eq(resolver.id, loanMovementLine.resolvedById))
-      .leftJoin(exitLine, eq(exitLine.loanLineId, loanMovementLine.id))
-      .leftJoin(recoveryLine, eq(recoveryLine.recoveredLineId, exitLine.id))
-      .where(where)
-      .orderBy(
-        asc(book.titleKey),
-        asc(copy.copyNumber),
-        asc(loanMovementLine.id),
-      )
-      .limit(page.limit)
-      .offset(page.offset),
-    db.select({ n: count() }).from(loanMovementLine).where(where),
-  ]);
-  return toPage(items, n, page);
+  const items = await db
+    .select(lineColumns)
+    .from(loanMovementLine)
+    .innerJoin(copy, eq(copy.id, loanMovementLine.copyId))
+    .innerJoin(book, eq(book.id, copy.bookId))
+    .leftJoin(resolver, eq(resolver.id, loanMovementLine.resolvedById))
+    .leftJoin(exitLine, eq(exitLine.loanLineId, loanMovementLine.id))
+    .leftJoin(recoveryLine, eq(recoveryLine.recoveredLineId, exitLine.id))
+    .where(where)
+    .orderBy(asc(book.titleKey), asc(copy.copyNumber), asc(loanMovementLine.id))
+    .limit(page.limit)
+    .offset(page.offset);
+  return toPage(items, page);
 }
 
 export async function listVisitorLines(
@@ -279,32 +264,25 @@ export async function listVisitorLines(
         : eq(loanMovementLine.outcome, status),
   );
 
-  const [items, [{ n }]] = await Promise.all([
-    db
-      .select({
-        ...lineColumns,
-        loanId: loanMovementLine.movementId,
-        createdAt: loanMovementLine.createdAt,
-      })
-      .from(loanMovementLine)
-      .innerJoin(loanMovement, eq(loanMovement.id, loanMovementLine.movementId))
-      .innerJoin(copy, eq(copy.id, loanMovementLine.copyId))
-      .innerJoin(book, eq(book.id, copy.bookId))
-      .leftJoin(resolver, eq(resolver.id, loanMovementLine.resolvedById))
-      .leftJoin(exitLine, eq(exitLine.loanLineId, loanMovementLine.id))
-      .leftJoin(recoveryLine, eq(recoveryLine.recoveredLineId, exitLine.id))
-      .where(where)
-      .orderBy(
-        direction(sortDir)(loanMovementLine.createdAt),
-        direction(sortDir)(loanMovementLine.id),
-      )
-      .limit(filters.limit)
-      .offset(filters.offset),
-    db
-      .select({ n: count() })
-      .from(loanMovementLine)
-      .innerJoin(loanMovement, eq(loanMovement.id, loanMovementLine.movementId))
-      .where(where),
-  ]);
-  return toPage(items, n, filters);
+  const items = await db
+    .select({
+      ...lineColumns,
+      loanId: loanMovementLine.movementId,
+      createdAt: loanMovementLine.createdAt,
+    })
+    .from(loanMovementLine)
+    .innerJoin(loanMovement, eq(loanMovement.id, loanMovementLine.movementId))
+    .innerJoin(copy, eq(copy.id, loanMovementLine.copyId))
+    .innerJoin(book, eq(book.id, copy.bookId))
+    .leftJoin(resolver, eq(resolver.id, loanMovementLine.resolvedById))
+    .leftJoin(exitLine, eq(exitLine.loanLineId, loanMovementLine.id))
+    .leftJoin(recoveryLine, eq(recoveryLine.recoveredLineId, exitLine.id))
+    .where(where)
+    .orderBy(
+      direction(sortDir)(loanMovementLine.createdAt),
+      direction(sortDir)(loanMovementLine.id),
+    )
+    .limit(filters.limit)
+    .offset(filters.offset);
+  return toPage(items, filters);
 }
