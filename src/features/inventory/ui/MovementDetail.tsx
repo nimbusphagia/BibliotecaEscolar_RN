@@ -19,7 +19,7 @@ import {
   ItemList,
   PageHeader,
   Panel,
-  StatusIndicator,
+  StatusChip,
   type DetailColumn,
 } from "@/features/shared/components";
 import { formatDate } from "@/features/shared/format/dates";
@@ -32,7 +32,12 @@ import { useInfiniteList } from "@/features/shared/hooks/useInfiniteList";
 import { LoadErrorScreen } from "@/features/shared/layout/LoadingScreen";
 import { routeIdSchema } from "@/features/shared/types/schemas";
 import { Link, useRouter } from "expo-router";
-import { ArrowUpRight, Eye, RotateCcwClock } from "lucide-react-native";
+import {
+  ArrowDown,
+  ArrowUp,
+  ArrowUpRight,
+  RotateCcwClock,
+} from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, View } from "react-native";
 import MovementLineRow from "./movements/detail/MovementLineRow";
@@ -125,17 +130,31 @@ export default function MovementDetail({ id }: { id: string }) {
             <Button
               variant="soft"
               size="sm"
+              weight="md"
               icon={RotateCcwClock}
+              title="Recuperar"
               onPress={loanRecover}
             />
           )}
           {loanLine.recoveryId !== null && (
             <Link href={`/stock/${loanLine.recoveryId}`} asChild>
-              <Button variant="soft" size="sm" icon={ArrowUpRight} />
+              <Button
+                variant="soft"
+                size="sm"
+                weight="md"
+                icon={ArrowUpRight}
+                title="Ver recuperación"
+              />
             </Link>
           )}
           <Link href={`/loans/${loan.id}`} asChild>
-            <Button variant="soft" size="sm" icon={Eye} />
+            <Button
+              variant="soft"
+              size="sm"
+              weight="md"
+              icon={ArrowUpRight}
+              title="Ver préstamo"
+            />
           </Link>
         </View>
       ),
@@ -152,10 +171,15 @@ export default function MovementDetail({ id }: { id: string }) {
 
   return (
     <>
-      <PageHeader
-        title={`Movimiento #${movement.id}`}
-        lead={<StatusIndicator text={MOVEMENT_TYPE_ES[movement.type]} />}
-      />
+      <PageHeader title={`Movimiento #${movement.id}`}>
+        <View className="flex-1 flex-row">
+          <StatusChip
+            text={MOVEMENT_TYPE_ES[movement.type]}
+            icon={movement.type === "entry" ? ArrowUp : ArrowDown}
+            accent={movement.type === "exit" ? "neg" : undefined}
+          />
+        </View>
+      </PageHeader>
       <DetailColumns columns={columns} />
       {!loanLine && (
         <Panel title="Ejemplares" className="flex-1">
