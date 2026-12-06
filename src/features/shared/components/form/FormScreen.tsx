@@ -2,6 +2,7 @@ import type { ReactNode } from "react";
 import { Image, type ImageSource } from "expo-image";
 import {
   KeyboardAvoidingView,
+  Pressable,
   ScrollView,
   StyleSheet,
   View,
@@ -15,6 +16,8 @@ type FormScreenProps = {
   title: string;
   subtitle?: string;
   background?: ImageSource;
+  /** Mantener presionado el título. */
+  onTitleLongPress?: () => void;
   children: ReactNode;
 };
 
@@ -22,6 +25,7 @@ export function FormScreen({
   title,
   subtitle,
   background,
+  onTitleLongPress,
   children,
 }: FormScreenProps) {
   return (
@@ -46,7 +50,11 @@ export function FormScreen({
               tone="light"
               className="w-full max-w-xl gap-8 rounded-2xl px-8 py-6"
             >
-              <View className="gap-1">
+              <Pressable
+                className="gap-1"
+                disabled={!onTitleLongPress}
+                onLongPress={onTitleLongPress}
+              >
                 <Text variant="display" className="font-sans-medium">
                   {title}
                 </Text>
@@ -55,7 +63,7 @@ export function FormScreen({
                     {subtitle}
                   </Text>
                 ) : null}
-              </View>
+              </Pressable>
               <View className="gap-6">{children}</View>
             </Surface>
           </ScrollView>

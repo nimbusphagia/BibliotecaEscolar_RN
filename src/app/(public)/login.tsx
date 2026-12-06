@@ -28,6 +28,7 @@ export default function LoginScreen() {
   const { signIn } = useSession();
   const [role, setRole] = useState<AccountRole>("staff");
   const [password, setPassword] = useState("");
+  const [showAdmin, setShowAdmin] = useState(false);
 
   const { errors, submitting, run } = useFormSubmit();
   const submit = () =>
@@ -37,10 +38,21 @@ export default function LoginScreen() {
     );
 
   return (
-    <FormScreen title="Inicia sesión" background={background}>
+    <FormScreen
+      title="Inicia sesión"
+      background={background}
+      onTitleLongPress={() => {
+        setShowAdmin(true);
+        setRole("admin");
+      }}
+    >
       <View className="gap-3">
         <Text variant="item">Cuenta</Text>
-        <InlineFilter options={ROLES} value={role} onChange={setRole} />
+        <InlineFilter
+          options={showAdmin ? ROLES : ROLES.filter((r) => r.value !== "admin")}
+          value={role}
+          onChange={setRole}
+        />
       </View>
       <TextField
         label="Contraseña"
@@ -63,7 +75,7 @@ export default function LoginScreen() {
           />
         ) : (
           <Text variant="caption" className="flex-1">
-            Si la olvidaste, pide a una cuenta superior que la restablezca
+            Si la olvidaste, pide a alguien con más permisos que la restablezca
           </Text>
         )}
         <Button
