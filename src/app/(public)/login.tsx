@@ -1,3 +1,4 @@
+import AuthFooter from "@/features/account/ui/components/AuthFooter";
 import { ACCOUNT_ROLES } from "@/db/schema";
 import { useSession } from "@/features/account/internal/session";
 import { ACCOUNT_NAMES } from "@/features/account/internal/setup";
@@ -26,7 +27,7 @@ const ROLES = ACCOUNT_ROLES.map((value) => ({
 
 export default function LoginScreen() {
   const { signIn } = useSession();
-  const [role, setRole] = useState<AccountRole>("staff");
+  const [role, setRole] = useState<AccountRole>("librarian");
   const [password, setPassword] = useState("");
   const [showAdmin, setShowAdmin] = useState(false);
 
@@ -41,6 +42,7 @@ export default function LoginScreen() {
     <FormScreen
       title="Inicia sesión"
       background={background}
+      footer={<AuthFooter />}
       onTitleLongPress={() => {
         setShowAdmin(true);
         setRole("admin");
@@ -65,19 +67,7 @@ export default function LoginScreen() {
         onSubmitEditing={submit}
       />
       <FieldError>{errors.form}</FieldError>
-      <View className="mt-2 flex-row items-center justify-between">
-        {role === "admin" ? (
-          <Button
-            title="¿Olvidaste la contraseña?"
-            variant="ghost"
-            size="sm"
-            onPress={() => router.push("/recover")}
-          />
-        ) : (
-          <Text variant="caption" className="flex-1">
-            Si la olvidaste, pide a alguien con más permisos que la restablezca
-          </Text>
-        )}
+      <View className="gap-4">
         <Button
           title="Iniciar sesión"
           icon={KeyRound}
@@ -88,6 +78,19 @@ export default function LoginScreen() {
           onPress={submit}
           loading={submitting}
         />
+        {role === "admin" ? (
+          <Button
+            title="¿Olvidaste la contraseña?"
+            variant="ghost"
+            size="sm"
+            className="self-center"
+            onPress={() => router.push("/recover")}
+          />
+        ) : (
+          <Text variant="caption" className="text-center">
+            ¿Olvidaste tu contraseña? Pide a alguien con más permisos que la restablezca
+          </Text>
+        )}
       </View>
     </FormScreen>
   );

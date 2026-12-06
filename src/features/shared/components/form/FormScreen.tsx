@@ -8,24 +8,30 @@ import {
   View,
 } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
+import Svg, { Defs, LinearGradient, Rect, Stop } from "react-native-svg";
 import { Surface } from "../base/Surface";
 import { Text } from "../base/Text";
-import { cn, ToneContext, tones } from "../../theme";
+import { cn, colors, ToneContext, tones } from "../../theme";
 
 type FormScreenProps = {
   title: string;
   subtitle?: string;
+  subtitleClassName?: string;
   background?: ImageSource;
   /** Mantener presionado el título. */
   onTitleLongPress?: () => void;
+  /** Al pie de la pantalla, fuera de la tarjeta. */
+  footer?: ReactNode;
   children: ReactNode;
 };
 
 export function FormScreen({
   title,
   subtitle,
+  subtitleClassName,
   background,
   onTitleLongPress,
+  footer,
   children,
 }: FormScreenProps) {
   return (
@@ -48,18 +54,27 @@ export function FormScreen({
           >
             <Surface
               tone="light"
-              className="w-full max-w-xl gap-8 rounded-2xl px-8 py-6"
+              className="w-full max-w-lg gap-6 rounded-2xl px-8 py-6"
             >
               <Pressable
                 className="gap-1"
                 disabled={!onTitleLongPress}
                 onLongPress={onTitleLongPress}
               >
-                <Text variant="display" className="font-sans-medium">
+                <Text
+                  variant="display"
+                  className="font-sans-medium text-[22px]"
+                >
                   {title}
                 </Text>
                 {subtitle ? (
-                  <Text variant="caption" className="text-[15px]">
+                  <Text
+                    variant="caption"
+                    className={cn(
+                      "font-sans-medium text-[18px]",
+                      subtitleClassName,
+                    )}
+                  >
                     {subtitle}
                   </Text>
                 ) : null}
@@ -68,6 +83,24 @@ export function FormScreen({
             </Surface>
           </ScrollView>
         </KeyboardAvoidingView>
+        {footer ? (
+          <View className="items-center pb-4 pt-12">
+            <Svg style={StyleSheet.absoluteFill}>
+              <Defs>
+                <LinearGradient id="footerFade" x1="0" y1="0" x2="0" y2="1">
+                  <Stop offset="0" stopColor={colors.light1} stopOpacity={0} />
+                  <Stop
+                    offset="1"
+                    stopColor={colors.light1}
+                    stopOpacity={0.9}
+                  />
+                </LinearGradient>
+              </Defs>
+              <Rect width="100%" height="100%" fill="url(#footerFade)" />
+            </Svg>
+            {footer}
+          </View>
+        ) : null}
       </SafeAreaView>
     </ToneContext.Provider>
   );

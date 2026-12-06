@@ -1,3 +1,4 @@
+import AuthFooter from "@/features/account/ui/components/AuthFooter";
 import { recoverAdmin } from "@/features/account/internal/service";
 import RecoveryCodeScreen from "@/features/account/ui/components/RecoveryCodeScreen";
 import {
@@ -52,7 +53,9 @@ export default function RecoverScreen() {
     <FormScreen
       title="Recuperar cuenta"
       subtitle="Ingresa el código de recuperación del Administrador y elige una contraseña nueva"
+      subtitleClassName="text-[16px]"
       background={background}
+      footer={<AuthFooter />}
     >
       <TextField
         label="Código de recuperación"
@@ -95,7 +98,7 @@ export default function RecoverScreen() {
         iconSize="lg"
         accent="lg"
         size="lg"
-        className="mt-2 self-end"
+        className="mt-4"
         onPress={submit}
         loading={submitting}
       />

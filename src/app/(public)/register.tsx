@@ -1,3 +1,4 @@
+import AuthFooter from "@/features/account/ui/components/AuthFooter";
 import { completeSetup } from "@/features/account/internal/service";
 import { useSession } from "@/features/account/internal/session";
 import RecoveryCodeScreen from "@/features/account/ui/components/RecoveryCodeScreen";
@@ -46,6 +47,8 @@ export default function RegisterScreen() {
     <FormScreen
       title="Bienvenido,"
       subtitle="Para gestionar tu biblioteca, primero crea la contraseña del Administrador"
+      subtitleClassName="text-[16px]"
+      footer={<AuthFooter />}
       background={background}
     >
       <TextField
@@ -78,7 +81,7 @@ export default function RegisterScreen() {
         iconSize="lg"
         accent="lg"
         size="lg"
-        className="mt-2 self-end"
+        className="mt-4"
         onPress={submit}
       />
     </FormScreen>
