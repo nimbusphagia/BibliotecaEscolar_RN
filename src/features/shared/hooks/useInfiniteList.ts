@@ -14,11 +14,12 @@ export function useInfiniteList<T>(
   const done = useRef(false);
 
   // Trae páginas desde `offset` hasta cubrir `upTo` elementos (mínimo una).
+  // `silent`: sin indicador de carga, la lista actual sigue visible.
   const load = useCallback(
-    async (offset: number, upTo = 0) => {
+    async (offset: number, upTo = 0, silent = false) => {
       const mine = generation.current;
       busy.current = true;
-      setLoading(true);
+      if (!silent) setLoading(true);
       try {
         const fresh: T[] = [];
         let last = false;
@@ -64,7 +65,7 @@ export function useInfiniteList<T>(
   // Recarga lo que ya estaba cargado, para no perder la posición del scroll.
   const reload = useCallback(() => {
     generation.current++;
-    void loadRef.current(0, loaded.current);
+    void loadRef.current(0, loaded.current, true);
   }, []);
 
   const firstFocus = useRef(true);
