@@ -13,6 +13,7 @@ import { Link } from "expo-router";
 import { ChevronRight } from "lucide-react-native";
 import { Pressable, View } from "react-native";
 import { LOAN_STATE_ACCENT, LOAN_STATE_ICON } from "../stateIcon";
+import { memo } from "react";
 
 type Props = {
   loan: LoanListItem;
@@ -21,7 +22,7 @@ type Props = {
   hideId?: boolean;
 };
 
-export default function LoanRow({ loan, inset, hideVisitor, hideId }: Props) {
+function LoanRow({ loan, inset, hideVisitor, hideId }: Props) {
   const state = loanStateOf(loan);
   const { isExpanded } = useLayoutMode();
 
@@ -64,3 +65,5 @@ export default function LoanRow({ loan, inset, hideVisitor, hideId }: Props) {
     </Link>
   );
 }
+
+export default memo(LoanRow);

@@ -4,6 +4,7 @@ import Animated from "react-native-reanimated";
 import { useLayoutMode } from "../../hooks/useLayoutMode";
 import { cn, colors, useTone, type Tone } from "../../theme";
 import { LAYOUT } from "../base/motion";
+import { SkeletonCard } from "../base/Skeleton";
 import { Surface, useInSection } from "../base/Surface";
 import { Text } from "../base/Text";
 import { AccordionProvider } from "./CollapsibleList";
@@ -78,7 +79,30 @@ export function ItemList<T extends { id: number }>({
       No se pudo cargar la lista
     </Text>
   );
-  const footer = loading ? <Loader /> : failed || undefined;
+  const firstLoad = loading && items.length === 0 && error == null;
+  const skeletons = firstLoad && (
+    <View
+      className={cn("flex-row flex-wrap", multi ? "gap-y-7" : "gap-y-4")}
+      style={multi ? { marginHorizontal: -COLUMN_GAP / 2 } : undefined}
+    >
+      {Array.from({ length: multi ? numColumns * 3 : 5 }, (_, i) => (
+        <View
+          key={i}
+          style={{
+            width: `${100 / numColumns}%`,
+            paddingHorizontal: multi ? COLUMN_GAP / 2 : 0,
+          }}
+        >
+          <SkeletonCard />
+        </View>
+      ))}
+    </View>
+  );
+  const footer = firstLoad ? undefined : loading ? (
+    <Loader />
+  ) : (
+    failed || undefined
+  );
 
   return (
     <AccordionProvider>
@@ -105,7 +129,7 @@ export function ItemList<T extends { id: number }>({
               {items.map((item) => (
                 <Fragment key={item.id}>{renderItem(item)}</Fragment>
               ))}
-              {footer ?? (items.length === 0 && empty)}
+              {skeletons || footer || (items.length === 0 && empty)}
             </View>
           ) : (
             <Animated.FlatList
@@ -136,7 +160,7 @@ export function ItemList<T extends { id: number }>({
               onEndReached={onEndReached}
               onEndReachedThreshold={0.5}
               ListFooterComponent={footer}
-              ListEmptyComponent={footer ? undefined : empty}
+              ListEmptyComponent={skeletons || (footer ? undefined : empty)}
             />
           )}
         </Surface>

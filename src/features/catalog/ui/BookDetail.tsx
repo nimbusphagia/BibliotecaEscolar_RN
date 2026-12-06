@@ -8,7 +8,7 @@ import { PageHeader } from "@/features/shared/components";
 import { routeIdSchema } from "@/features/shared/types/schemas";
 import { useFocusData } from "@/features/shared/hooks/useFocusData";
 import { useCallback } from "react";
-import { ActivityIndicator } from "react-native";
+import { DetailSkeleton } from "@/features/shared/layout/LoadingScreen";
 import DetailMain from "./detail/DetailMain";
 import type {
   BookListItem,
@@ -39,7 +39,7 @@ export default function BookDetail({ id }: Props) {
     useCallback(() => fetchData(routeIdSchema.parse(id)), [id]),
   );
 
-  if (!data) return <ActivityIndicator />;
+  if (!data) return <DetailSkeleton />;
 
   return (
     <>

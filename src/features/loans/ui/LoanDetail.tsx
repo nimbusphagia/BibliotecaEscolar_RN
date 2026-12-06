@@ -21,7 +21,8 @@ import { useFocusData } from "@/features/shared/hooks/useFocusData";
 import { Link } from "expo-router";
 import { ArrowUpRight } from "lucide-react-native";
 import { useCallback } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
+import { DetailSkeleton } from "@/features/shared/layout/LoadingScreen";
 import { loanStateOf } from "../internal/loan/rules";
 import LoanLines from "./loans/detail/LoanLines";
 import { LOAN_STATE_ACCENT, LOAN_STATE_ICON } from "./loans/stateIcon";
@@ -45,7 +46,7 @@ export default function LoanDetail({ id }: { id: string }) {
     }, [id]),
   );
 
-  if (!data) return <ActivityIndicator />;
+  if (!data) return <DetailSkeleton />;
 
   if (session.status !== "signed-in") return null;
 

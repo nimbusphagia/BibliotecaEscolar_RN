@@ -3,6 +3,7 @@ export { Dialog, DialogActions, DialogBody, DialogHeader } from "./base/Dialog";
 export { PageHeader } from "./base/Header";
 export { Icon, type IconSize, type IconTone } from "./base/Icon";
 export { Panel, Surface } from "./base/Surface";
+export { Skeleton, SkeletonCard, SkeletonRows } from "./base/Skeleton";
 export { Text, type TextVariant } from "./base/Text";
 export { ActiveCounter } from "./base/ActiveCounter";
 export {

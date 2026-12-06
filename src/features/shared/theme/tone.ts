@@ -36,6 +36,7 @@ export type ToneStyle = {
   divider: string; // bordes y separadores
   icon: ColorName;
   placeholder: ColorName; // placeholders y detalles tenues (también Icon "faint")
+  skeleton: string; // bloques de carga (Skeleton)
   accent: Box;
   chip: { idle: ChipStyle; selected: ChipStyle };
   /** `active`: opción elegida de filtros y orden. */
@@ -102,6 +103,7 @@ const onLight = {
   divider: "border-lightSolid",
   icon: "dark1",
   placeholder: "dark2",
+  skeleton: "bg-lightSolid",
   accent: accentLight,
   chip: chipLight,
 } as const;
@@ -153,6 +155,7 @@ export const tones: Record<Tone, ToneStyle> = {
     divider: "border-darkSolid",
     icon: "light1",
     placeholder: "dark2",
+    skeleton: "bg-dark2/50",
     accent: accentDark,
     chip: chipDark,
     button: {

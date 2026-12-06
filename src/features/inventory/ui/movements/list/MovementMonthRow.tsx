@@ -1,12 +1,11 @@
 import { listMovements } from "@/features/inventory/internal/movement/service";
 import type { MovementMonth } from "@/features/inventory/internal/movement/types";
-import { Text } from "@/features/shared/components";
+import { SkeletonRows, Text } from "@/features/shared/components";
 import { formatMonthES, monthRange } from "@/features/shared/format/dates";
 import { useFocusData } from "@/features/shared/hooks/useFocusData";
 import { loadAllPages } from "@/features/shared/hooks/useInfiniteList";
-import { colors, useTone } from "@/features/shared/theme";
-import { useCallback } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { memo, useCallback } from "react";
+import { View } from "react-native";
 import type { MovementFilters } from "./FilterPanel";
 import MovementRow from "./MovementRow";
 
@@ -27,8 +26,7 @@ type Props = {
   filters: MovementFilters;
 };
 
-export default function MovementMonthRow({ month, filters }: Props) {
-  const t = useTone();
+function MovementMonthRow({ month, filters }: Props) {
   const { data: movements } = useFocusData(
     useCallback(() => loadMonth(month.month, filters), [month, filters]),
   );
@@ -38,10 +36,12 @@ export default function MovementMonthRow({ month, filters }: Props) {
       <View className="px-1 py-1">
         <Text variant="item">{formatMonthES(month.month)}</Text>
       </View>
-      {!movements && <ActivityIndicator color={colors[t.icon]} />}
+      {!movements && <SkeletonRows count={Math.min(month.movements, 5)} />}
       {movements?.map((m) => (
         <MovementRow key={m.id} movement={m} />
       ))}
     </View>
   );
 }
+
+export default memo(MovementMonthRow);

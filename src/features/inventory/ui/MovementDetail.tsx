@@ -29,7 +29,10 @@ import {
 } from "@/features/shared/format/translate";
 import { PAGE_SIZE } from "@/features/shared/hooks/useListControls";
 import { useInfiniteList } from "@/features/shared/hooks/useInfiniteList";
-import { LoadErrorScreen } from "@/features/shared/layout/LoadingScreen";
+import {
+  DetailSkeleton,
+  LoadErrorScreen,
+} from "@/features/shared/layout/LoadingScreen";
 import { routeIdSchema } from "@/features/shared/types/schemas";
 import { Link, useRouter } from "expo-router";
 import {
@@ -39,7 +42,7 @@ import {
   RotateCcwClock,
 } from "lucide-react-native";
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
 import MovementLineRow from "./movements/detail/MovementLineRow";
 import RecoverCopyDialog from "./copies/RecoverCopyDialog";
 
@@ -91,7 +94,7 @@ export default function MovementDetail({ id }: { id: string }) {
         onRetry={retry}
       />
     );
-  if (!movement) return <ActivityIndicator />;
+  if (!movement) return <DetailSkeleton />;
 
   const actorId =
     session.status === "signed-in" && canManageStock(session.account.role)

@@ -26,7 +26,7 @@ import { useFocusData } from "@/features/shared/hooks/useFocusData";
 import { useInfiniteList } from "@/features/shared/hooks/useInfiniteList";
 import { routeIdSchema } from "@/features/shared/types/schemas";
 import { useCallback, useState } from "react";
-import { ActivityIndicator } from "react-native";
+import { DetailSkeleton } from "@/features/shared/layout/LoadingScreen";
 import LoanRow from "./loans/list/LoanRow";
 import { visitorRoleLabel } from "./visitors/visitorRows";
 
@@ -80,7 +80,7 @@ export default function VisitorDetail({ id }: { id: string }) {
 
   const list = useInfiniteList(fetchPage);
 
-  if (!data) return <ActivityIndicator />;
+  if (!data) return <DetailSkeleton />;
 
   const { visitor, status, history } = data;
 

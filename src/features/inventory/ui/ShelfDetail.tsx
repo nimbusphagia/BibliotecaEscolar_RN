@@ -27,7 +27,8 @@ import { ScreenBody } from "@/features/shared/layout/Screen";
 import { routeIdSchema } from "@/features/shared/types/schemas";
 import { useCallback, useState } from "react";
 import { PencilLine } from "lucide-react-native";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
+import { DetailSkeleton } from "@/features/shared/layout/LoadingScreen";
 import CopyRow from "./copies/list/CopyRow";
 import ShelfDialog from "./shelves/form/ShelfDialog";
 
@@ -78,7 +79,7 @@ export default function ShelfDetail({ id }: { id: string }) {
 
   const list = useInfiniteList(fetchPage);
 
-  if (!data) return <ActivityIndicator />;
+  if (!data) return <DetailSkeleton />;
 
   const { shelf, summary } = data;
 

@@ -1,13 +1,19 @@
 import { listCopies } from "@/features/inventory/internal/copy/service";
 import type { CopyListParams } from "@/features/inventory/internal/copy/schemas";
 import type { CopyItem } from "@/features/inventory/internal/copy/types";
-import { Column, Icon, ListRow, Text } from "@/features/shared/components";
+import {
+  Column,
+  Icon,
+  ListRow,
+  SkeletonRows,
+  Text,
+} from "@/features/shared/components";
 import { useFocusData } from "@/features/shared/hooks/useFocusData";
 import { loadAllPages } from "@/features/shared/hooks/useInfiniteList";
-import { accents, cn, colors, useTone } from "@/features/shared/theme";
+import { accents, cn } from "@/features/shared/theme";
 import type { LucideIcon } from "lucide-react-native";
 import { memo, useCallback } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
 
 export type BookHeader = {
   id: number;
@@ -59,7 +65,6 @@ export default function CopyBookGroup({
   stateOf,
   disabled,
 }: Props) {
-  const t = useTone();
   const byline = [book.authors, book.publisherName].filter(Boolean).join(" · ");
 
   return (
@@ -70,7 +75,7 @@ export default function CopyBookGroup({
         </Text>
         {byline ? <Text variant="caption">{byline}</Text> : null}
       </View>
-      {!copies && <ActivityIndicator color={colors[t.icon]} />}
+      {!copies && <SkeletonRows count={1} />}
       {copies?.map((c) => {
         const isSelected = selected.some((s) => s.id === c.id);
         return (

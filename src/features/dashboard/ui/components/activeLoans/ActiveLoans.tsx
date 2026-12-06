@@ -5,6 +5,7 @@ import {
   Button,
   InlineFilter,
   Panel,
+  SkeletonRows,
   Text,
 } from "@/features/shared/components";
 import { useFocusData } from "@/features/shared/hooks/useFocusData";
@@ -12,7 +13,7 @@ import { Link } from "expo-router";
 import type { AccentLevel } from "@/features/shared/theme";
 import { ArrowUpRight } from "lucide-react-native";
 import { useCallback, useState } from "react";
-import { ActivityIndicator, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 
 const LIMIT = 10;
 
@@ -56,7 +57,7 @@ export default function ActiveLoans() {
       }
     >
       {!loans ? (
-        <ActivityIndicator />
+        <SkeletonRows />
       ) : loans.length === 0 ? (
         <Text variant="caption">No hay préstamos pendientes</Text>
       ) : (

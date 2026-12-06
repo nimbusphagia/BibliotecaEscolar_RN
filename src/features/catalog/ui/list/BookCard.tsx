@@ -2,6 +2,7 @@ import type { BookListItem } from "@/features/catalog/internal/book/types";
 import { ItemCard, type ChipItem } from "@/features/shared/components";
 import { formatContributors } from "@/features/shared/format/text";
 import type { AccentLevel } from "@/features/shared/theme";
+import { memo } from "react";
 
 type Props = {
   book: BookListItem;
@@ -12,7 +13,7 @@ const chip = (
   accent?: AccentLevel,
 ): ChipItem[] => (label ? [{ label, accent }] : []);
 
-export default function BookCard({ book }: Props) {
+function BookCard({ book }: Props) {
   const chips = [
     ...chip(book.damagedCount > 0 && "Ejemplares deteriorados", "neg"),
     ...chip(book.outdatedCount > 0 && "Tejuelos desactualizados", "neg"),
@@ -34,3 +35,5 @@ export default function BookCard({ book }: Props) {
     />
   );
 }
+
+export default memo(BookCard);

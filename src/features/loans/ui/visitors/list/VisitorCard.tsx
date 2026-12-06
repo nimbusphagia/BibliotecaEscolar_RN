@@ -7,6 +7,7 @@ import {
   ROLE_ES,
 } from "@/features/shared/format/translate";
 import type { AccentLevel } from "@/features/shared/theme";
+import { memo } from "react";
 
 type Props = { visitor: VisitorListItem };
 
@@ -17,7 +18,7 @@ const REPUTATION_ACCENT: Record<Reputation, AccentLevel | undefined> = {
   at_risk: "neg",
 };
 
-export default function VisitorCard({ visitor }: Props) {
+function VisitorCard({ visitor }: Props) {
   const reputation = {
     label: REPUTATION_ES[visitor.reputation],
     accent: REPUTATION_ACCENT[visitor.reputation],
@@ -38,3 +39,5 @@ export default function VisitorCard({ visitor }: Props) {
     />
   );
 }
+
+export default memo(VisitorCard);

@@ -2,10 +2,7 @@ import {
   SessionProvider,
   useSession,
 } from "@/features/account/internal/session";
-import {
-  BootErrorScreen,
-  LoadingScreen,
-} from "@/features/shared/layout/LoadingScreen";
+import { BootErrorScreen } from "@/features/shared/layout/LoadingScreen";
 import { STACK_OPTIONS } from "@/features/navigation/stackOptions";
 import {
   Outfit_300Light,
@@ -38,12 +35,13 @@ function RootNavigator() {
     Outfit_600SemiBold,
   });
 
+  // El splash cubre también la migración y la restauración de la sesión.
+  const ready = (loaded || !!error) && session.status !== "loading";
   useEffect(() => {
-    if (loaded || error) void SplashScreen.hideAsync();
-  }, [loaded, error]);
+    if (ready) void SplashScreen.hideAsync();
+  }, [ready]);
 
-  if (!loaded && !error) return null;
-  if (session.status === "loading") return <LoadingScreen />;
+  if (!ready) return null;
   if (session.status === "error") {
     return <BootErrorScreen onRetry={session.retry} />;
   }
