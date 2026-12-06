@@ -11,8 +11,8 @@ import { markFailureText } from "@/features/shared/format/translate";
 import {
   Button,
   FieldError,
-  FormHeader,
   LabeledItem,
+  PageHeader,
   Panel,
   SplitColumns,
   Surface,
@@ -97,24 +97,23 @@ export default function LabelForm({ copyId }: { copyId?: string }) {
 
   return (
     <>
-      <FormHeader
-        title="Etiquetar ejemplares"
-        submitTitle="Actualizar"
-        submitting={submitting}
-        canSubmit={copies.length > 0}
-        onSubmit={submit}
-        onCancel={() => router.back()}
-        extra={
+      <PageHeader title="Etiquetar ejemplares">
+        <View className="ml-auto flex-row items-center gap-4">
           <Button
             icon={Printer}
             title={isExpanded ? "Imprimir tejuelos" : "Imprimir"}
-            variant="soft"
             loading={printer.printing}
             disabled={copies.length === 0 || submitting}
             onPress={() => printer.print(copies)}
           />
-        }
-      />
+          <Button
+            title="Actualizar"
+            loading={submitting}
+            disabled={copies.length === 0}
+            onPress={submit}
+          />
+        </View>
+      </PageHeader>
       <ScreenBody form onEndReached={() => loadMore.current?.()}>
         <FieldError>{errors.form ?? printer.error}</FieldError>
         <View className="gap-6">

@@ -26,7 +26,7 @@ import FilterPanel, {
 import QuickFilters from "./list/searchFilters/QuickFilters";
 import { useCanManageStock } from "@/features/inventory/ui/useCanManageStock";
 import { Link } from "expo-router";
-import { Plus, Stamp } from "lucide-react-native";
+import { Plus, Tags } from "lucide-react-native";
 
 const SORTS: SortOption<BookSort>[] = [
   { key: "title", label: "Título", defaultDir: "asc" },
@@ -67,7 +67,7 @@ export default function BookList() {
         lead={
           <View className="flex-row gap-2">
             <Link href="/catalog/label" asChild>
-              <Button icon={Stamp} size="sm" title="Tejuelos" weight="md" />
+              <Button icon={Tags} size="sm" title="Tejuelos" weight="md" />
             </Link>
             {canManage && (
               <Link href="/catalog/form" asChild>

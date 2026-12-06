@@ -6,11 +6,7 @@ import { LABEL_STATE_ICON } from "@/features/inventory/ui/labels/labelState";
 import { LOAN_STATE_ICON } from "@/features/loans/ui/loans/stateIcon";
 import { Icon, Surface, Text } from "@/features/shared/components";
 import { formatDateES } from "@/features/shared/format/dates";
-import {
-  Clock,
-  Stamp,
-  type LucideIcon,
-} from "lucide-react-native";
+import { Clock, Tags, type LucideIcon } from "lucide-react-native";
 import MetricCard from "./MetricCard";
 
 const UP_TO_DATE = "Al día";
@@ -90,7 +86,7 @@ export function LabelMetrics({ summary: s, className }: Props) {
   return (
     <MetricCard
       title="Tejuelos"
-      icon={Stamp}
+      icon={Tags}
       href="/catalog/label"
       className={className}
     >
