@@ -9,7 +9,7 @@ type Props = {
   active: boolean;
 };
 
-/** Se dibuja sobre un Surface dark: inactivo = su inset. El activo va en claro. */
+/** Se dibuja sobre un Surface dark: inactivo = su inset. El activo va en azul. */
 export function SidebarItem({ item, active }: Props) {
   const t = useTone();
   const box = active ? navActive.box : t.inset;

@@ -1,4 +1,3 @@
-import AuthFooter from "@/features/account/ui/components/AuthFooter";
 import { recoverAdmin } from "@/features/account/internal/service";
 import RecoveryCodeScreen from "@/features/account/ui/components/RecoveryCodeScreen";
 import {
@@ -14,7 +13,6 @@ import { KeyRound } from "lucide-react-native";
 import { useRef, useState } from "react";
 import type { TextInputInstance } from "react-native";
 
-const background = require("@/assets/images/auth-background.jpg");
 
 export default function RecoverScreen() {
   const [code, setCode] = useState("");
@@ -54,8 +52,6 @@ export default function RecoverScreen() {
       title="Recuperar cuenta"
       subtitle="Ingresa el código de recuperación del Administrador y elige una contraseña nueva"
       subtitleClassName="text-[16px]"
-      background={background}
-      footer={<AuthFooter />}
     >
       <TextField
         label="Código de recuperación"

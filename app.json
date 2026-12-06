@@ -1,10 +1,10 @@
 {
   "expo": {
-    "name": "NativeLMS",
+    "name": "Mi Biblioteca Escolar",
     "slug": "NativeLMS",
     "version": "1.0.0",
     "orientation": "default",
-    "icon": "./assets/images/icon.png",
+    "icon": "./assets/images/SGB-icon.png",
     "scheme": "nativelms",
     "userInterfaceStyle": "automatic",
     "ios": {
@@ -12,8 +12,8 @@
     },
     "android": {
       "adaptiveIcon": {
-        "foregroundImage": "./assets/images/adaptive-icon.png",
-        "backgroundColor": "#F7E7D3"
+        "foregroundImage": "./assets/images/SGB-adaptive-icon.png",
+        "backgroundColor": "#3C3A61"
       },
       "predictiveBackGestureEnabled": false,
       "package": "com.nimbusphagia.biblioteca"
@@ -27,8 +27,9 @@
       [
         "expo-splash-screen",
         {
-          "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "image": "./assets/images/SGB-adaptive-icon.png",
+          "imageWidth": 200,
+          "backgroundColor": "#696883"
         }
       ],
       "expo-sqlite",

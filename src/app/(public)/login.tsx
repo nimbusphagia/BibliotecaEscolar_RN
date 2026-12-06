@@ -1,4 +1,3 @@
-import AuthFooter from "@/features/account/ui/components/AuthFooter";
 import { ACCOUNT_ROLES } from "@/db/schema";
 import { useSession } from "@/features/account/internal/session";
 import { ACCOUNT_NAMES } from "@/features/account/internal/setup";
@@ -12,13 +11,14 @@ import {
   Text,
 } from "@/features/shared/components";
 
+import { Image } from "expo-image";
 import { router } from "expo-router";
 import { KeyRound } from "lucide-react-native";
 import { useState } from "react";
 import { View } from "react-native";
 import { useFormSubmit } from "@/features/shared/hooks/useFormSubmit";
 
-const background = require("@/assets/images/auth-background.jpg");
+const logo = require("@/assets/images/SGB-icon.png");
 
 const ROLES = ACCOUNT_ROLES.map((value) => ({
   value,
@@ -40,9 +40,26 @@ export default function LoginScreen() {
 
   return (
     <FormScreen
-      title="Inicia sesión"
-      background={background}
-      footer={<AuthFooter />}
+      header={
+        <View className="flex-row items-center gap-3">
+          <View className="rounded-[28px] bg-brandSoft p-3">
+            <Image
+              source={logo}
+              style={{ width: 32, height: 32 }}
+              contentFit="contain"
+            />
+          </View>
+          <View>
+            <Text
+              variant="title"
+              className="font-sans-semibold text-brandStrong"
+            >
+              Mi Biblioteca Escolar
+            </Text>
+            <Text variant="caption">Rotary Club Chimbote Centenario</Text>
+          </View>
+        </View>
+      }
       onTitleLongPress={() => {
         setShowAdmin(true);
         setRole("admin");
@@ -88,7 +105,9 @@ export default function LoginScreen() {
           />
         ) : (
           <Text variant="caption" className="text-center">
-            ¿Olvidaste tu contraseña? Pide a alguien con más permisos que la restablezca
+            ¿Olvidaste tu contraseña? Pide al{" "}
+            {role === "librarian" ? "administrador" : "bibliotecario"} que la
+            restablezca
           </Text>
         )}
       </View>

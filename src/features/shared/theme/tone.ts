@@ -189,7 +189,7 @@ export const status: Record<"success" | "info" | "warning" | "error", Status> =
 
 /** Ítem activo del sidebar. */
 export const navActive: Box = {
-  box: "bg-light1",
+  box: "bg-accentSm",
   label: "text-dark1",
   icon: "dark1",
 };

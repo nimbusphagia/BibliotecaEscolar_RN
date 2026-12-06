@@ -11,7 +11,6 @@ import { KeyRound, LogOut } from "lucide-react-native";
 import { useRef, useState } from "react";
 import { View, type TextInputInstance } from "react-native";
 
-const background = require("@/assets/images/auth-background.jpg");
 
 export default function NewPasswordScreen() {
   const session = useSession();
@@ -41,7 +40,6 @@ export default function NewPasswordScreen() {
     <FormScreen
       title={`Hola, ${account.name}`}
       subtitle="Estás usando la contraseña inicial. Elige una nueva para continuar"
-      background={background}
     >
       <TextField
         label="Nueva contraseña"

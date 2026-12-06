@@ -5,7 +5,6 @@ import { Check, Copy } from "lucide-react-native";
 import { useState } from "react";
 import { Pressable } from "react-native";
 
-const background = require("@/assets/images/auth-background.jpg");
 
 type Props = { code: string; onDone: () => void };
 
@@ -22,7 +21,6 @@ export default function RecoveryCodeScreen({ code, onDone }: Props) {
       title="Código de recuperación"
       subtitle="Anótalo y guárdalo en un lugar seguro. Sirve para recuperar la cuenta de Administrador si se olvida la contraseña, y no se volverá a mostrar."
       subtitleClassName="text-[16px]"
-      background={background}
     >
       <Pressable
         accessibilityRole="button"

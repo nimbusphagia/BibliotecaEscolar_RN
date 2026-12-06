@@ -36,6 +36,11 @@ module.exports = {
     accentLg: "#69A3EF",
     accentNeg: "#C2405C",
 
+    brand: "#696883", // fondo del splash
+    brandSoft: "#D8D4EC", // fondo del logo en el sidebar
+    brandStrong: "#586793", // texto del logo en el login
+    brandSky: "#D4DCF0", // fondo de las pantallas de acceso
+
     secondary: "#8AAAD4",
     success: "#4E9F6B",
     warning: "#D99A2B",

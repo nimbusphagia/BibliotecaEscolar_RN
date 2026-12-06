@@ -1,4 +1,3 @@
-import AuthFooter from "@/features/account/ui/components/AuthFooter";
 import { completeSetup } from "@/features/account/internal/service";
 import { useSession } from "@/features/account/internal/session";
 import RecoveryCodeScreen from "@/features/account/ui/components/RecoveryCodeScreen";
@@ -14,7 +13,6 @@ import type { TextInputInstance } from "react-native";
 import { useFormSubmit } from "@/features/shared/hooks/useFormSubmit";
 import { LoadingScreen } from "@/features/shared/layout/LoadingScreen";
 
-const background = require("@/assets/images/auth-background.jpg");
 
 export default function RegisterScreen() {
   const { finishSetup } = useSession();
@@ -48,8 +46,6 @@ export default function RegisterScreen() {
       title="Bienvenido,"
       subtitle="Para gestionar tu biblioteca, primero crea la contraseña del Administrador"
       subtitleClassName="text-[16px]"
-      footer={<AuthFooter />}
-      background={background}
     >
       <TextField
         label="Contraseña"

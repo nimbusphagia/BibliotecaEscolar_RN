@@ -6,8 +6,8 @@ import { View } from "react-native";
 export default function DashboardHeader() {
   return (
     <PageHeader
-      title="Inicio"
-      subtitle="Gestiona tu biblioteca"
+      title="Mi Biblioteca Escolar"
+      subtitle="Rotary Club Chimbote Centenario"
       lead={
         <View className="flex-row gap-2 items-center">
           <Link href="/loans/new" asChild>
