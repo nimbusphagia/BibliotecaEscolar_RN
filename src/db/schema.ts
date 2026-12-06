@@ -301,7 +301,7 @@ export const copy = sqliteTable(
       .where(
         sql`labeled_text IS NOT NULL AND status NOT IN ('lost', 'discarded')`,
       ),
-    index("idx_copy_book").on(t.bookId),
+    index("idx_copy_book_status").on(t.bookId, t.status),
     index("idx_copy_shelf").on(t.shelfId),
   ],
 );
@@ -319,6 +319,7 @@ export const stockMovement = sqliteTable(
     notes: text("notes"),
   },
   (t) => [
+    index("idx_stock_movement_created").on(t.createdAt),
     check(
       "ck_stock_movement_type_reason",
       sql`(${t.type} = 'entry' AND ${oneOf(t.reason, [...ENTRY_REASONS, RECOVERY_REASON])}) OR (${t.type} = 'exit' AND ${oneOf(t.reason, EXIT_REASONS)})`,
@@ -419,7 +420,11 @@ export const loanMovement = sqliteTable(
     expiresBy: text("expires_by").notNull(),
     notes: text("notes"),
   },
-  (t) => [index("idx_loan_movement_visitor").on(t.loanedToId)],
+  (t) => [
+    index("idx_loan_movement_visitor").on(t.loanedToId),
+    index("idx_loan_movement_created").on(t.createdAt),
+    index("idx_loan_movement_expires").on(t.expiresBy),
+  ],
 );
 
 export const loanMovementLine = sqliteTable(
@@ -448,5 +453,6 @@ export const loanMovementLine = sqliteTable(
       sql`(${t.resolvedAt} IS NULL AND ${t.outcome} IS NULL) OR (${t.resolvedAt} IS NOT NULL AND ${t.outcome} IS NOT NULL)`,
     ),
     index("idx_loan_line_copy").on(t.copyId),
+    index("idx_loan_line_created").on(t.createdAt),
   ],
 );
