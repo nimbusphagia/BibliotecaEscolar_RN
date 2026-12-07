@@ -1,4 +1,4 @@
-# Sistema de Gestión Bibliotecaria
+# Mi Biblioteca Escolar
 
 Sistema de gestión bibliotecaria para tabletas Android, pensado para bibliotecas
 escolares.
