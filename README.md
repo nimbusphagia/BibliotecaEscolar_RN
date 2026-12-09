@@ -36,10 +36,6 @@ administrador, y los ejemplares perdidos o deteriorados se pueden recuperar.
 
 ![Ficha de un libro con sus ejemplares](docs/screenshots/libro.png)
 
-<p align="center">
-  <img src="docs/screenshots/importar.png" alt="Revisión de una plantilla Excel antes de importarla" width="380">
-</p>
-
 ### Tejuelos
 
 El tejuelo de cada libro se genera a partir de su categoría, su autor, su
