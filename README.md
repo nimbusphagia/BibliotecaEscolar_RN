@@ -8,6 +8,8 @@ colegios de bajos recursos y les entrega herramientas para facilitar su gestión
 La aplicación permite manejar el inventario, catalogar y ordenar los libros, 
 realizar un seguimiento de los usuarios y registrar préstamos.
 
+![Panel principal](docs/screenshots/dashboard.png)
+
 ## Contexto
 
 En muchos lugares el acceso a internet todavía no es una realidad, por lo que la
@@ -32,6 +34,12 @@ una plantilla Excel que el sistema revisa antes de guardar. Las bajas por
 pérdida o descarte quedan registradas como movimientos firmados por un
 administrador, y los ejemplares perdidos o deteriorados se pueden recuperar.
 
+![Ficha de un libro con sus ejemplares](docs/screenshots/libro.png)
+
+<p align="center">
+  <img src="docs/screenshots/importar.png" alt="Revisión de una plantilla Excel antes de importarla" width="380">
+</p>
+
 ### Tejuelos
 
 El tejuelo de cada libro se genera a partir de su categoría, su autor, su
@@ -43,12 +51,18 @@ Cuando se edita un libro que ya tenía tejuelos impresos, sus ejemplares quedan
 marcados como desactualizados para reimprimirlos. Las etiquetas se imprimen en
 hojas A4 de 24 tejuelos.
 
+<p align="center">
+  <img src="docs/screenshots/tejuelos.png" alt="Hoja de tejuelos generada en PDF" width="420">
+</p>
+
 ### Préstamos
 
 Los estudiantes pueden llevarse libros por 7 días y los docentes por 10, con un
 máximo de 5 ejemplares a la vez. Quien acumula 3 préstamos vencidos no puede
 pedir más hasta ponerse al día. Al devolver, se registra si el libro volvió a
 tiempo, tarde, dañado o si se perdió.
+
+![Nuevo préstamo con el límite de ejemplares alcanzado](docs/screenshots/prestamo.png)
 
 ### Reputación de lectores
 
@@ -58,6 +72,8 @@ distinto: un retraso cuenta menos que un daño, y un daño menos que una pérdid
 El puntaje se calcula en proporción a la cantidad de préstamos, así que un
 retraso pesa más para quien pidió dos libros que para quien pidió cuarenta. Los
 retrasos de hasta 3 días no se cuentan.
+
+![Lista de visitantes con su reputación](docs/screenshots/visitantes.png)
 
 ### Panel principal
 
@@ -79,6 +95,10 @@ quien entra con la contraseña inicial debe elegir una nueva. Si se olvida la
 contraseña del administrador, se recupera con el código que se muestra al
 terminar la configuración inicial.
 
+<p align="center">
+  <img src="docs/screenshots/login.png" alt="Inicio de sesión" width="420">
+</p>
+
 ## Aspectos técnicos
 
 La aplicación está hecha con React Native y Expo, en TypeScript. Los datos se
@@ -96,6 +116,10 @@ las validaciones con Zod, y `ui/` contiene las pantallas.
 La interfaz está pensada para tableta, con un diseño responsivo para cuando se
 usa en vertical. Los estilos se manejan con NativeWind, los PDF de tejuelos se
 generan con pdf-lib y la importación de plantillas usa xlsx.
+
+<p align="center">
+  <img src="docs/screenshots/visitantes-vertical.png" alt="Lista de visitantes en vertical" width="380">
+</p>
 
 ## Ejecutar el proyecto
 
