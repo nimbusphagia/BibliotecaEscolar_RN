@@ -3,7 +3,7 @@ import {
   titleCode,
 } from "@/features/catalog/internal/_shared/codes";
 
-describe("Código del título para el tejuelo", () => {
+describe("RN-08 código del título para el tejuelo", () => {
   test.each([
     ["Doce cuentos peregrinos", [], "DOC"],
     ["El principito", [], "PRI"],
@@ -22,7 +22,7 @@ describe("Código del título para el tejuelo", () => {
   });
 });
 
-describe("Código del autor", () => {
+describe("RN-08 código del autor", () => {
   test.each([
     ["Gabriel", "García Márquez", "GAR"],
     ["Antoine", "de Saint-Exupéry", "SAI"],

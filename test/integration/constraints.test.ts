@@ -7,7 +7,7 @@ import { addCopies, addVisitor, setupAccounts } from "../support/fixtures";
 
 const run = (sql: string) => () => sqlite.exec(sql);
 
-describe("Restricciones CHECK", () => {
+describe("RN-22 restricciones CHECK", () => {
   test.each([
     ["estado de ejemplar desconocido", "UPDATE copy SET status = 'stolen'"],
     ["número de ejemplar 0", "UPDATE copy SET copy_number = 0"],
@@ -38,7 +38,7 @@ describe("Restricciones CHECK", () => {
   });
 });
 
-describe("Índices únicos", () => {
+describe("RN-22 índices únicos y claves foráneas", () => {
   test("un ejemplar no puede estar en dos préstamos abiertos", async () => {
     const ids = await setupAccounts();
     const [copyId] = await addCopies(ids.librarian, "Trilce");
@@ -73,7 +73,7 @@ describe("Índices únicos", () => {
   });
 });
 
-describe("Duplicados en mantenedores", () => {
+describe("RN-20 duplicados en mantenedores", () => {
   test("un autor repetido, aunque cambien mayúsculas y tildes, se informa como duplicado", async () => {
     await createAuthor({ firstName: "Gabriel", lastName: "García Márquez" });
     await expect(

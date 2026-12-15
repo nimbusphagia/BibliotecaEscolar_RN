@@ -117,6 +117,18 @@ generan con pdf-lib y la importación de plantillas usa xlsx.
   <img src="docs/screenshots/visitantes-vertical.png" alt="Lista de visitantes en vertical" width="380">
 </p>
 
+## Pruebas
+
+Las reglas de negocio tienen tests unitarios y de integración con Jest. Los de
+integración usan los servicios reales sobre una base SQLite en memoria, creada
+con las mismas migraciones que usa la tableta.
+
+    pnpm test
+
+En `docs/qa/` están el [plan de pruebas](docs/qa/plan-de-pruebas.md), el
+[catálogo de reglas con su trazabilidad](docs/qa/reglas-de-negocio.md) y el
+[análisis de procesos AS-IS / TO-BE](docs/qa/as-is-to-be.md).
+
 ## Ejecutar el proyecto
 
 Requiere Node, pnpm y el SDK de Android. El repositorio también incluye un

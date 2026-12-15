@@ -5,7 +5,7 @@ import {
 } from "@/features/account/internal/schemas";
 import { INITIAL_PASSWORD } from "@/features/account/internal/setup";
 
-describe("Contraseña nueva", () => {
+describe("RN-14 contraseña nueva", () => {
   test.each([
     ["12345", false],
     ["123456", true],
@@ -19,7 +19,7 @@ describe("Contraseña nueva", () => {
   });
 });
 
-describe("Código de recuperación", () => {
+describe("RN-11 código de recuperación", () => {
   test("ignora mayúsculas, espacios y guiones", () => {
     expect(normalizeRecoveryCode(" abcd-efgh ijkl ")).toBe("ABCDEFGHIJKL");
   });

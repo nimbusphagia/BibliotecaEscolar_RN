@@ -33,7 +33,7 @@ describe("RN-02 / RN-03 assertCanBorrow", () => {
   });
 });
 
-describe("statusOf", () => {
+describe("RN-03 statusOf", () => {
   test.each([
     [0, 0, false, 5],
     [3, 0, false, 2],

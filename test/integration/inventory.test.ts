@@ -57,7 +57,7 @@ describe("RN-12 solo Administrador y Bibliotecario mueven inventario", () => {
   });
 });
 
-describe("Entradas de inventario", () => {
+describe("RN-15 entradas de inventario", () => {
   test("numera los ejemplares de un libro de forma correlativa", async () => {
     const [first] = await addCopies(accounts.librarian, "Bestiario", 2);
     const [{ bookId }] = await db.select().from(copy).where(eq(copy.id, first));
@@ -76,7 +76,7 @@ describe("Entradas de inventario", () => {
     expect(more.lines[0].copies.map((c) => c.copyNumber)).toEqual([3, 4]);
   });
 
-  test("si una línea falla, la entrada completa se deshace", async () => {
+  test("RN-09 si una línea choca de tejuelo, la entrada completa se deshace", async () => {
     // Mismo autor y mismas 3 primeras letras del título: mismo tejuelo. El
     // choque se detecta al escribir la segunda línea, con la primera ya guardada.
     const first = await bookInput("Cuentos de amor", "Quiroga");
@@ -103,7 +103,7 @@ describe("Entradas de inventario", () => {
   });
 });
 
-describe("Bajas", () => {
+describe("RN-16 bajas", () => {
   test("no se puede dar de baja un ejemplar prestado", async () => {
     const copyIds = await addCopies(accounts.librarian, "Anaconda");
     await lendCopies(accounts.staff, {
