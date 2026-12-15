@@ -1,6 +1,6 @@
 import { addDays, toISODate } from "@/features/shared/format/dates";
 
-describe("Cálculo de vencimientos", () => {
+describe("RN-01 cálculo de vencimientos", () => {
   test.each([
     ["2026-03-10", 7, "2026-03-17"],
     ["2026-01-28", 7, "2026-02-04"],

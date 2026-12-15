@@ -18,7 +18,7 @@ import {
   USER_PASSWORD,
 } from "../support/fixtures";
 
-describe("Configuración inicial", () => {
+describe("RN-21 configuración inicial", () => {
   test("crea las tres cuentas y solo el administrador queda listo para usar", async () => {
     await completeSetup({ password: ADMIN_PASSWORD });
 
@@ -105,7 +105,7 @@ describe("RN-10 cada cuenta restablece solo a las de menor rango", () => {
   });
 });
 
-describe("Cambio de contraseña", () => {
+describe("RN-14 cambio de contraseña", () => {
   test("exige la contraseña actual", async () => {
     const ids = await setupAccounts();
     await expect(

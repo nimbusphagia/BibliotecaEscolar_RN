@@ -145,7 +145,7 @@ describe("RN-03 bloqueo con 3 ejemplares vencidos", () => {
   });
 });
 
-describe("Ejemplares que no se pueden prestar", () => {
+describe("RN-06 solo se prestan ejemplares disponibles a visitantes activos", () => {
   test("rechaza el préstamo completo si un ejemplar ya está prestado", async () => {
     const [a, b] = await addCopies(accounts.librarian, "Rayuela", 2);
     const first = await addVisitor();
@@ -189,7 +189,7 @@ describe("Ejemplares que no se pueden prestar", () => {
     ).rejects.toThrow(ValidationError);
   });
 
-  test("una cuenta con la contraseña inicial no puede prestar", async () => {
+  test("RN-14 una cuenta con la contraseña inicial no puede prestar", async () => {
     const visitorId = await addVisitor();
     const copyIds = await addCopies(accounts.librarian, "Rayuela");
     await db
@@ -203,7 +203,7 @@ describe("Ejemplares que no se pueden prestar", () => {
   });
 });
 
-describe("Devoluciones", () => {
+describe("RN-07 resultado de cada devolución", () => {
   test("cada resultado deja el ejemplar en el estado correcto", async () => {
     const visitorId = await addVisitor();
     const copyIds = await addCopies(accounts.librarian, "Trilce", 4);

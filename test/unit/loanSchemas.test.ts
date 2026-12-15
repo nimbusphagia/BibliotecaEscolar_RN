@@ -5,7 +5,7 @@ import {
 
 const copies = (n: number) => Array.from({ length: n }, (_, i) => i + 1);
 
-describe("Validación de un préstamo", () => {
+describe("RN-02 validación de un préstamo", () => {
   test.each([
     [0, false],
     [1, true],
@@ -50,7 +50,7 @@ describe("Validación de un préstamo", () => {
   });
 });
 
-describe("Validación de una devolución", () => {
+describe("RN-07 validación de una devolución", () => {
   test("el resultado por defecto es devuelto", () => {
     expect(
       returnSchema.parse({ items: [{ copyId: 1 }] }).items[0].outcome,
