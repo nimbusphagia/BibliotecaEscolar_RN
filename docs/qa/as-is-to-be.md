@@ -3,23 +3,28 @@
 ## Contexto
 
 La aplicación se entrega a bibliotecas escolares renovadas por el programa, en
-colegios de bajos recursos. Estos colegios no suelen tener un bibliotecólogo:
-la biblioteca la atiende un docente o un encargado, con ayudantes que cambian
-de un año a otro. Muchos no tienen internet estable.
+colegios de bajos recursos. La mayoría no tiene bibliotecario: la biblioteca
+queda a cargo de un profesor de forma temporal. Donde sí hay bibliotecario,
+suele ser también profesor (por ejemplo, del plan lector), así que casi nunca
+hay alguien dedicado a tiempo completo. Los ayudantes cambian de un año a otro
+y muchos colegios no tienen internet estable.
 
 ## AS-IS: cómo se trabaja sin la aplicación
 
-Sin un sistema, la biblioteca se lleva con un cuaderno o una planilla.
+Sin un sistema, los préstamos se anotan en un cuaderno o en fichas, o
+directamente no se anotan.
 
 ```mermaid
 flowchart TD
-    A[Estudiante pide un libro] --> B[Encargado busca el libro en los estantes]
+    A[Estudiante pide un libro] --> B[Profesor encargado busca el libro en los estantes]
     B --> C{¿Lo encuentra?}
-    C -- No --> D[Revisa el cuaderno para ver si está prestado]
-    C -- Sí --> E[Anota nombre, curso, título y fecha en el cuaderno]
-    E --> F[Entrega el libro]
-    F --> G[Al volver, busca la fila y la tacha]
-    G --> H[Devuelve el libro a cualquier estante libre]
+    C -- No --> D[Revisa el cuaderno o las fichas, si existen, para ver si está prestado]
+    C -- Sí --> E{¿Se anota el préstamo?}
+    E -- Sí --> F[Anota nombre, curso, título y fecha en el cuaderno o una ficha]
+    E -- No --> G[Entrega el libro sin registro]
+    F --> H[Entrega el libro]
+    H --> I[Al volver, busca el registro y lo tacha]
+    G & I --> J[Devuelve el libro a cualquier estante libre]
 ```
 
 ### Problemas detectados
@@ -27,12 +32,12 @@ flowchart TD
 | # | Problema | Consecuencia |
 |---|---|---|
 | P1 | No hay un plazo ni un límite definidos | Cada encargado decide distinto; hay lectores con muchos libros por meses |
-| P2 | Para saber qué está vencido hay que leer todo el cuaderno | Los atrasos se descubren tarde o nunca |
+| P2 | Para saber qué está vencido hay que revisar todo el cuaderno o las fichas, y a veces no hay registro | Los atrasos se descubren tarde o nunca |
 | P3 | No hay historial por lector | No se distingue a quien siempre devuelve de quien pierde libros |
 | P4 | Los libros no tienen una ubicación fija | Se pierde tiempo buscando y los libros parecen perdidos cuando solo están mal guardados |
 | P5 | Las altas y bajas no quedan registradas | No se sabe cuántos ejemplares hay ni por qué faltan |
 | P6 | Cualquier persona puede modificar el registro | No hay responsables de los cambios |
-| P7 | Cuando el ayudante cambia, se pierde lo que sabía | Cada año se empieza de nuevo |
+| P7 | Cuando cambia el profesor encargado o el ayudante, se pierde lo que sabía | Cada año se empieza de nuevo |
 
 ## TO-BE: proceso con la aplicación
 
@@ -84,7 +89,8 @@ flowchart TD
 
 Resuelve P4 (RN-08, RN-09) y P5 (RN-15, RN-16). Los permisos por rol (RN-12)
 resuelven P6. Como la aplicación guarda el historial y prioriza procesos que se
-entienden solos, cuando el ayudante cambia no se pierde lo que se hizo (P7).
+entienden solos, cuando cambia el encargado o el ayudante no se pierde lo que
+se hizo (P7).
 
 ## Mejoras propuestas
 
